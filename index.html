@@ -29,12 +29,6 @@
   <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur border-b border-skyblue/20 text-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-3 min-w-0">
-        <svg class="w-8 h-8 text-skyblue shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="13" cy="22" r="8" />
-          <circle cx="13" cy="22" r="2.5" />
-          <path d="M19 16 L29 8 L31 12 L22 19" />
-          <path d="M27 6 L33 11" />
-        </svg>
         <div class="truncate">
           <span class="font-extrabold tracking-wide text-sm sm:text-base uppercase">Gauerdi Txaranga</span>
         </div>
@@ -51,10 +45,21 @@
         <button id="langToggle" type="button" class="px-3 py-1.5 rounded-lg bg-royal hover:bg-blue-600 text-white text-xs font-bold tracking-wider transition">
           EU | ES
         </button>
-        <button id="editToggleBtn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-skyblue text-navy hover:bg-sky-300 text-xs font-extrabold transition">
-          <span data-i18n="edit_btn">Editatu</span>
+        <button id="mobileMenuBtn" type="button" aria-label="Menú" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
         </button>
       </div>
+    </div>
+    <!-- Menú desplegable para móvil -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy border-t border-skyblue/20 px-4 py-3 space-y-2 text-sm font-semibold text-ice/90">
+      <a href="#historia" class="block py-2 hover:text-skyblue transition mobile-nav-link" data-i18n="nav_history">Historia</a>
+      <a href="#galeria" class="block py-2 hover:text-skyblue transition mobile-nav-link" data-i18n="nav_gallery">Galeria</a>
+      <a href="#videos" class="block py-2 hover:text-skyblue transition mobile-nav-link" data-i18n="nav_videos">Bideoak</a>
+      <a href="#contratacion" class="block py-2 hover:text-skyblue transition mobile-nav-link" data-i18n="nav_booking">Kontratazioa</a>
     </div>
   </header>
 
@@ -131,7 +136,12 @@
         <h2 class="text-2xl sm:text-3xl font-black text-navy" data-i18n="videos_title">Bideoak</h2>
         <button type="button" id="sectionAddVideoBtn" data-edit-only class="hidden px-3.5 py-2 rounded-xl bg-royal text-white text-xs font-bold hover:bg-blue-600 transition" data-i18n="add_video">+ Bideoa</button>
       </div>
-      <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      <div id="videoCarouselWrapper" class="relative overflow-hidden rounded-2xl">
+        <div id="videosGrid" class="flex transition-transform duration-500 ease-in-out"></div>
+        <button type="button" id="prevVideoSlideBtn" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy/80 hover:bg-royal text-white flex items-center justify-center text-2xl font-bold shadow-lg transition z-10">&lsaquo;</button>
+        <button type="button" id="nextVideoSlideBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-navy/80 hover:bg-royal text-white flex items-center justify-center text-2xl font-bold shadow-lg transition z-10">&rsaquo;</button>
+      </div>
+      <div id="videoCarouselDots" class="flex items-center justify-center gap-2 mt-4"></div>
     </div>
   </section>
 
@@ -162,7 +172,7 @@
               <svg class="w-5 h-5 text-skyblue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
               </svg>
-              <span>WhatsApp · 662 503 873</span>
+              <span>662 503 873</span>
             </a>
 
             <!-- Correo -->
@@ -182,7 +192,7 @@
           <div>
             <p class="text-xs uppercase tracking-wider text-skyblue font-bold mb-3" data-i18n="social_label">Sare sozialak</p>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+              <a href="https://www.instagram.com/gauerditxaranga?lqvp=MTczbjRmcXMzZnpkbA==" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
                 <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="2" y="2" width="20" height="20" rx="5"/>
                   <circle cx="12" cy="12" r="4"/>
@@ -190,19 +200,19 @@
                 </svg>
                 <span>Instagram</span>
               </a>
-              <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+              <a href="https://www.tiktok.com/@gauerdi.txaranga?_r=1&_t=ZG-9CIm9ltf1u5" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
                 <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
                 </svg>
                 <span>TikTok</span>
               </a>
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+              <a href="https://www.facebook.com/share/1HGQzbUbUj/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
                 <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
                 </svg>
                 <span>Facebook</span>
               </a>
-              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+              <a href="https://youtube.com/@gauerdi_txaranga?si=-5uD6qZD55FCeD5j" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
                 <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="2" y="4" width="20" height="16" rx="4"/>
                   <polygon points="10 8.5 16 12 10 15.5 10 8.5"/>
@@ -236,7 +246,7 @@
           </div>
           <div class="flex flex-col sm:flex-row gap-3 pt-2">
             <button type="button" id="sendWaBtn" class="flex-1 py-3 px-4 rounded-xl bg-royal hover:bg-blue-600 text-white font-extrabold text-sm transition">
-              WhatsApp
+              <span data-i18n="send_msg">Bidali mezua</span>
             </button>
             <button type="button" id="sendMailBtn" class="flex-1 py-3 px-4 rounded-xl bg-navy hover:bg-slate-800 text-white font-extrabold text-sm transition">
               <span data-i18n="send_email">Bidali e-postaz</span>
@@ -402,6 +412,11 @@
             url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
             eu: 'Zuzeneko emanaldia',
             es: 'Directo en fiestas'
+          },
+          {
+            url: 'https://youtube.com/@gauerdi_txaranga?si=-5uD6qZD55FCeD5j',
+            eu: 'Bideo gehiago YouTuben',
+            es: 'Más vídeos en YouTube'
           }
         ]
       };
@@ -434,6 +449,7 @@
           lbl_date: 'Eguna',
           lbl_town: 'Herria / Lekua',
           lbl_msg: 'Xehetasunak',
+          send_msg: 'Bidali mezua',
           send_email: 'Bidali e-postaz',
           pin_title: 'Sartu PIN kodea',
           pin_error: 'PIN okerra',
@@ -468,6 +484,7 @@
           lbl_date: 'Fecha',
           lbl_town: 'Localidad / Lugar',
           lbl_msg: 'Detalles',
+          send_msg: 'Enviar mensaje',
           send_email: 'Enviar por correo',
           pin_title: 'Introduce el PIN',
           pin_error: 'PIN incorrecto',
@@ -518,6 +535,9 @@
       let footerTaps = 0;
       let footerTapTimer = null;
       let currentPhotoIdx = 0;
+      let currentVideoSlide = 0;
+      let videoCarouselTimer = null;
+      const VIDEO_AUTO_INTERVAL_MS = 5000;
       let mediaModalMode = 'photo';
 
       function saveState() {
@@ -546,17 +566,12 @@
         renderVideos();
       }
 
-      function revealEditButton() {
-        document.getElementById('editToggleBtn').classList.remove('hidden');
-      }
-
       function handleFooterTap() {
         footerTaps += 1;
         clearTimeout(footerTapTimer);
         footerTapTimer = setTimeout(function () { footerTaps = 0; }, 1800);
         if (footerTaps >= 5) {
           footerTaps = 0;
-          revealEditButton();
           openPinOrEdit();
         }
       }
@@ -668,8 +683,13 @@
           btn.className = 'block w-full text-left';
           btn.addEventListener('click', function () { openPhotoLightbox(idx); });
           const photoSrc = normalizeMediaPath(item.url);
-          btn.innerHTML = '<img src="' + photoSrc + '" alt="' + caption + '" class="w-full h-56 object-cover object-top group-hover:scale-105 transition duration-300" />' +
-            '<div class="p-3.5 text-sm font-bold text-navy">' + caption + '</div>';
+          btn.innerHTML = '<img src="' + photoSrc + '" alt="' + caption + '" class="w-full h-64 object-cover object-center group-hover:scale-105 transition duration-300" />';
+          const imgEl = btn.querySelector('img');
+          if (imgEl) {
+            imgEl.addEventListener('error', function () {
+              card.remove();
+            });
+          }
           card.appendChild(btn);
 
           if (editUnlocked) {
@@ -703,7 +723,7 @@
         const item = state.photos[currentPhotoIdx];
         if (!item) return;
         document.getElementById('lightboxImg').src = normalizeMediaPath(item.url);
-        document.getElementById('lightboxCaption').textContent = item[state.lang] || item.eu || item.es || '';
+        document.getElementById('lightboxCaption').textContent = '';
         document.getElementById('lightboxCounter').textContent = (currentPhotoIdx + 1) + ' / ' + state.photos.length;
       }
 
@@ -731,25 +751,73 @@
         return null;
       }
 
+      function updateVideoCarousel() {
+        const track = document.getElementById('videosGrid');
+        const dots = document.getElementById('videoCarouselDots');
+        const total = state.videos.length;
+        if (!track || !total) return;
+        if (currentVideoSlide >= total) currentVideoSlide = 0;
+        if (currentVideoSlide < 0) currentVideoSlide = total - 1;
+        track.style.transform = 'translateX(-' + (currentVideoSlide * 100) + '%)';
+        if (dots) {
+          Array.from(dots.children).forEach(function (dot, i) {
+            dot.className = i === currentVideoSlide
+              ? 'w-6 h-2.5 rounded-full bg-royal transition-all'
+              : 'w-2.5 h-2.5 rounded-full bg-skyblue/50 hover:bg-royal/70 transition-all cursor-pointer';
+          });
+        }
+      }
+
+      function startVideoCarouselAuto() {
+        stopVideoCarouselAuto();
+        if (state.videos.length <= 1) return;
+        videoCarouselTimer = setInterval(function () {
+          const modalOpen = !document.getElementById('videoModal').classList.contains('hidden');
+          if (!modalOpen && !editUnlocked) {
+            currentVideoSlide = (currentVideoSlide + 1) % state.videos.length;
+            updateVideoCarousel();
+          }
+        }, VIDEO_AUTO_INTERVAL_MS);
+      }
+
+      function stopVideoCarouselAuto() {
+        if (videoCarouselTimer) {
+          clearInterval(videoCarouselTimer);
+          videoCarouselTimer = null;
+        }
+      }
+
       function renderVideos() {
         const grid = document.getElementById('videosGrid');
+        const dots = document.getElementById('videoCarouselDots');
+        const prevBtn = document.getElementById('prevVideoSlideBtn');
+        const nextBtn = document.getElementById('nextVideoSlideBtn');
         grid.innerHTML = '';
+        if (dots) dots.innerHTML = '';
+
+        const total = state.videos.length;
+        if (prevBtn) prevBtn.classList.toggle('hidden', total <= 1);
+        if (nextBtn) nextBtn.classList.toggle('hidden', total <= 1);
+
         state.videos.forEach(function (vid, idx) {
           const title = vid[state.lang] || vid.eu || vid.es || 'Vídeo';
           const ytId = extractYouTubeId(vid.url);
           const thumb = ytId ? 'https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg' : state.heroPhoto;
+          const slide = document.createElement('div');
+          slide.className = 'w-full shrink-0 px-0 sm:px-2';
+
           const card = document.createElement('div');
-          card.className = 'relative bg-ice border border-skyblue/40 rounded-2xl overflow-hidden shadow-sm';
+          card.className = 'relative bg-ice border border-skyblue/40 rounded-2xl overflow-hidden shadow-sm max-w-3xl mx-auto';
 
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'block w-full text-left group';
           btn.addEventListener('click', function () { openVideoPlayer(idx); });
-          btn.innerHTML = '<div class="relative h-52 bg-navy overflow-hidden">' +
-            '<img src="' + thumb + '" alt="' + title + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />' +
+          btn.innerHTML = '<div class="relative h-56 sm:h-72 bg-navy overflow-hidden">' +
+            '<img src="' + thumb + '" alt="' + title + '" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300" />' +
             '<div class="absolute inset-0 bg-navy/35 flex items-center justify-center">' +
-            '<span class="w-14 h-14 rounded-full bg-skyblue text-navy flex items-center justify-center shadow-lg text-xl font-black">&#9658;</span>' +
-            '</div></div><div class="p-4 font-extrabold text-navy text-base">' + title + '</div>';
+            '<span class="w-16 h-16 rounded-full bg-skyblue text-navy flex items-center justify-center shadow-lg text-2xl font-black">&#9658;</span>' +
+            '</div></div><div class="p-4 font-extrabold text-navy text-base text-center">' + title + '</div>';
           card.appendChild(btn);
 
           if (editUnlocked) {
@@ -765,8 +833,24 @@
             card.appendChild(delBtn);
           }
 
-          grid.appendChild(card);
+          slide.appendChild(card);
+          grid.appendChild(slide);
+
+          if (dots && total > 1) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Vídeo ' + (idx + 1));
+            dot.addEventListener('click', function () {
+              currentVideoSlide = idx;
+              updateVideoCarousel();
+              startVideoCarouselAuto();
+            });
+            dots.appendChild(dot);
+          }
         });
+
+        updateVideoCarousel();
+        startVideoCarouselAuto();
       }
 
       function openVideoPlayer(idx) {
@@ -815,7 +899,6 @@
         setLanguage(state.lang === 'eu' ? 'es' : 'eu');
       });
 
-      document.getElementById('editToggleBtn').addEventListener('click', openPinOrEdit);
       document.getElementById('footerTapTrigger').addEventListener('click', handleFooterTap);
       document.getElementById('heroPhotoBtn').addEventListener('click', function () { openMediaModal('hero'); });
       document.getElementById('addPhotoBtn').addEventListener('click', function () { openMediaModal('photo'); });
@@ -830,7 +913,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'gauerdi-txaranga-datos.json';
+        a.download = 'data.json';
         a.click();
         URL.revokeObjectURL(url);
       });
@@ -851,6 +934,18 @@
       document.getElementById('prevPhotoBtn').addEventListener('click', prevPhoto);
       document.getElementById('nextPhotoBtn').addEventListener('click', nextPhoto);
 
+      document.getElementById('prevVideoSlideBtn').addEventListener('click', function () {
+        if (!state.videos.length) return;
+        currentVideoSlide = (currentVideoSlide - 1 + state.videos.length) % state.videos.length;
+        updateVideoCarousel();
+        startVideoCarouselAuto();
+      });
+      document.getElementById('nextVideoSlideBtn').addEventListener('click', function () {
+        if (!state.videos.length) return;
+        currentVideoSlide = (currentVideoSlide + 1) % state.videos.length;
+        updateVideoCarousel();
+        startVideoCarouselAuto();
+      });
       document.getElementById('closeVideoXBtn').addEventListener('click', closeVideoModal);
       document.getElementById('closeVideoBtn').addEventListener('click', closeVideoModal);
 
@@ -892,8 +987,52 @@
 
 
 
+      // Menú móvil
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Sincronización opcional desde data.json en el repositorio de GitHub
+      function syncFromRemoteJson() {
+        fetch('data.json?t=' + Date.now())
+          .then(function (res) {
+            if (!res.ok) return null;
+            return res.json();
+          })
+          .then(function (remote) {
+            if (!remote || typeof remote !== 'object') return;
+            if (remote.history && typeof remote.history === 'object') {
+              if (typeof remote.history.eu === 'string') state.history.eu = remote.history.eu;
+              if (typeof remote.history.es === 'string') state.history.es = remote.history.es;
+            }
+            if (typeof remote.heroPhoto === 'string' && remote.heroPhoto.trim()) {
+              state.heroPhoto = normalizeMediaPath(remote.heroPhoto);
+            }
+            if (Array.isArray(remote.photos) && remote.photos.length) {
+              state.photos = remote.photos.map(function (p) {
+                return Object.assign({}, p, { url: normalizeMediaPath(p && p.url) });
+              });
+            }
+            if (Array.isArray(remote.videos) && remote.videos.length) {
+              state.videos = remote.videos;
+            }
+            applyLanguage();
+          })
+          .catch(function () {});
+      }
+
       // Inicialización
       applyLanguage();
+      syncFromRemoteJson();
 
     })();
   </script>
