@@ -1,0 +1,67 @@
+{
+  "lang": "es",
+  "heroPhoto": "img/1000079199.jpg",
+  "history": {
+    "eu": "Gauerdi Txaranga 1994. urtean sortu zen Donostialdean, musika eta kaleko jai giroa maite zuten lagun talde baten eskutik. Gaur egun, Errenteria, Irun, Donostia, Hernani eta inguruko herrietako musikariek osatzen dugu taldea, betiko ilusio eta indar berberarekin.\n\nHiru hamarkada baino gehiagoko ibilbide honetan, herriko jai nagusiak, danborradak, inauteriak, bazkari herrikoiak eta kalejirak girotu ditugu Euskal Herri osoan zehar. Gure errepertorioak betiko euskal doinuak eta gaur egungo erritmo dantzagarrienak uztartzen ditu.",
+    "es": "Gauerdi Txaranga nació en el año 1994 en Donostialdea de la mano de un grupo de amigos amantes de la música y el ambiente festivo callejero. Hoy en día formamos la banda músicos de Errenteria, Irún, Donostia, Hernani y alrededores con la misma ilusión y fuerza de siempre.\n\nDurante estas más de tres décadas de trayectoria hemos llevado la fiesta a fiestas patronales, tamborradas, carnavales, comidas populares y kalejiras por toda Euskal Herria. Nuestro repertorio combina los clásicos vascos con los ritmos más bailables del momento."
+  },
+  "photos": [
+    {
+      "url": "img/1000069645.jpg",
+      "eu": "Talde argazkia",
+      "es": "Foto de grupo"
+    },
+    {
+      "url": "img/1000079199.jpg",
+      "eu": "Erraldoiekin batera",
+      "es": "Junto a los gigantes"
+    },
+    {
+      "url": "img/1000057920.jpg",
+      "eu": "Plazako emanaldia",
+      "es": "Actuación en la plaza"
+    },
+    {
+      "url": "img/1000054108.jpg",
+      "eu": "Gaueko kalejira",
+      "es": "Pasacalles nocturno"
+    },
+    {
+      "url": "img/1000057128.jpg",
+      "eu": "Jai giroa kalean",
+      "es": "Ambiente de fiesta en la calle"
+    },
+    {
+      "url": "img/1000069624.jpg",
+      "eu": "Kalejiran giro betean",
+      "es": "Ambiente festivo en pasacalles"
+    },
+    {
+      "url": "https://github.com/txarangagauerdi/Gauerdi-Txaranga/blob/main/1000069624.jpg?raw=true",
+      "eu": "Gasteiz",
+      "es": "Vitoria"
+    },
+    {
+      "url": "https://github.com/txarangagauerdi/Gauerdi-Txaranga/blob/main/1000054108.jpg?raw=true",
+      "eu": "Iruña",
+      "es": "Pamplona"
+    },
+    {
+      "url": "https://github.com/txarangagauerdi/Gauerdi-Txaranga/blob/main/1000057920.jpg?raw=true",
+      "eu": "Villabona",
+      "es": "Villabona"
+    }
+  ],
+  "videos": [
+    {
+      "url": "https://youtu.be/oGcJ36xKxPA?si=bA1xit4R-kLUDK_D",
+      "eu": "Sarri Sarri",
+      "es": "Sarri Sarri"
+    },
+    {
+      "url": "https://youtube.com/shorts/Va9_gMQY7TQ?si=vFENPJ4sFMsh5K2X",
+      "eu": "2026-11-14",
+      "es": "14-11-2026"
+    }
+  ]
+}
