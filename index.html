@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gauerdi Txaranga</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A2540',
+            royal: '#1D4ED8',
+            skyblue: '#38BDF8',
+            ice: '#EFF6FF'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-white text-navy antialiased selection:bg-skyblue/30 selection:text-navy">
+
+  <!-- Barra superior -->
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur border-b border-skyblue/20 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <svg class="w-8 h-8 text-skyblue shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="13" cy="22" r="8" />
+          <circle cx="13" cy="22" r="2.5" />
+          <path d="M19 16 L29 8 L31 12 L22 19" />
+          <path d="M27 6 L33 11" />
+        </svg>
+        <div class="truncate">
+          <span class="font-extrabold tracking-wide text-sm sm:text-base uppercase">Gauerdi Txaranga</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-ice/90">
+        <a href="#historia" class="hover:text-skyblue transition" data-i18n="nav_history">Historia</a>
+        <a href="#galeria" class="hover:text-skyblue transition" data-i18n="nav_gallery">Galeria</a>
+        <a href="#videos" class="hover:text-skyblue transition" data-i18n="nav_videos">Bideoak</a>
+        <a href="#contratacion" class="hover:text-skyblue transition" data-i18n="nav_booking">Kontratazioa</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-lg bg-royal hover:bg-blue-600 text-white text-xs font-bold tracking-wider transition">
+          EU | ES
+        </button>
+        <button id="editToggleBtn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-skyblue text-navy hover:bg-sky-300 text-xs font-extrabold transition">
+          <span data-i18n="edit_btn">Editatu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de edición oculta hasta desbloquear con PIN -->
+  <div id="editorToolbar" class="hidden bg-ice border-b border-royal/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="font-bold text-navy flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-royal"></span>
+        <span data-i18n="editor_active">Edizio modua aktibatuta</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="heroPhotoBtn" class="px-3 py-1.5 rounded-lg bg-navy text-white font-semibold hover:bg-slate-800 transition" data-i18n="edit_hero_photo">Goiburuko argazkia</button>
+        <button type="button" id="addPhotoBtn" class="px-3 py-1.5 rounded-lg bg-royal text-white font-semibold hover:bg-blue-600 transition" data-i18n="add_photo">+ Argazkia</button>
+        <button type="button" id="addVideoBtn" class="px-3 py-1.5 rounded-lg bg-royal text-white font-semibold hover:bg-blue-600 transition" data-i18n="add_video">+ Bideoa</button>
+        <button type="button" id="exportJsonBtn" class="px-3 py-1.5 rounded-lg bg-white border border-royal/30 text-navy font-semibold hover:bg-blue-50 transition">JSON</button>
+        <button type="button" id="lockEditBtn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-navy font-semibold hover:bg-slate-300 transition" data-i18n="lock_edit">Blokeatu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero con foto de cabecera -->
+  <section id="top" class="bg-gradient-to-b from-navy via-navy to-royal text-white py-8 sm:py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="relative rounded-2xl overflow-hidden border-2 border-skyblue/60 shadow-2xl bg-navy">
+        <img id="heroBannerImg"
+             src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1600&q=80"
+             alt="Gauerdi Txaranga"
+             class="w-full h-[260px] sm:h-[420px] md:h-[480px] object-cover object-top block" />
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">Gauerdi Txaranga</h1>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#contratacion" class="px-5 py-2.5 rounded-xl bg-skyblue text-navy font-extrabold text-sm hover:bg-sky-300 transition shadow">
+              <span data-i18n="cta_book">Kontratatu</span>
+            </a>
+            <a href="#galeria" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm backdrop-blur transition">
+              <span data-i18n="cta_gallery">Ikusi galeria</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Historia -->
+  <section id="historia" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4 mb-6">
+        <h2 class="text-2xl sm:text-3xl font-black text-navy" data-i18n="history_title">Historia</h2>
+        <button type="button" id="editHistoryBtn" data-edit-only class="hidden px-3 py-1.5 rounded-lg bg-ice border border-royal/30 text-royal text-xs font-bold hover:bg-blue-100 transition" data-i18n="edit_text">Testua editatu</button>
+      </div>
+      <div class="bg-ice border border-skyblue/40 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <p id="historyBody" class="text-navy/90 text-base sm:text-lg leading-relaxed whitespace-pre-line"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Galería -->
+  <section id="galeria" class="py-14 sm:py-20 bg-ice/70 border-y border-skyblue/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-black text-navy" data-i18n="gallery_title">Galeria</h2>
+        <button type="button" id="sectionAddPhotoBtn" data-edit-only class="hidden px-3.5 py-2 rounded-xl bg-royal text-white text-xs font-bold hover:bg-blue-600 transition" data-i18n="add_photo">+ Argazkia</button>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 3. Vídeos -->
+  <section id="videos" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-black text-navy" data-i18n="videos_title">Bideoak</h2>
+        <button type="button" id="sectionAddVideoBtn" data-edit-only class="hidden px-3.5 py-2 rounded-xl bg-royal text-white text-xs font-bold hover:bg-blue-600 transition" data-i18n="add_video">+ Bideoa</button>
+      </div>
+      <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 4. Contratación -->
+  <section id="contratacion" class="py-14 sm:py-20 bg-navy text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-8" data-i18n="booking_title">Kontratazioa</h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Contacto directo y redes sociales -->
+        <div class="bg-white/5 border border-skyblue/30 rounded-2xl p-6 sm:p-8 space-y-6">
+          <h3 class="text-lg font-extrabold text-skyblue" data-i18n="direct_contact">Zuzeneko kontaktua eta sareak</h3>
+
+          <div class="space-y-3">
+            <!-- Teléfono -->
+            <div class="flex items-center justify-between gap-2 bg-white/10 rounded-xl p-3.5">
+              <a href="tel:+34662503873" class="flex items-center gap-3 min-w-0 hover:text-skyblue transition">
+                <svg class="w-5 h-5 text-skyblue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span class="font-bold text-sm sm:text-base truncate">662 503 873</span>
+              </a>
+              <button type="button" data-copy="662503873" class="copy-btn px-2.5 py-1 rounded-lg bg-skyblue text-navy text-xs font-bold hover:bg-sky-300 transition shrink-0" data-i18n="copy_btn">Kopiatu</button>
+            </div>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/34662503873" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-royal hover:bg-blue-600 text-white rounded-xl p-3.5 font-bold transition">
+              <svg class="w-5 h-5 text-skyblue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>WhatsApp · 662 503 873</span>
+            </a>
+
+            <!-- Correo -->
+            <div class="flex items-center justify-between gap-2 bg-white/10 rounded-xl p-3.5">
+              <a href="mailto:txaranga.gauerdi@gmail.com" class="flex items-center gap-3 min-w-0 hover:text-skyblue transition">
+                <svg class="w-5 h-5 text-skyblue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span class="font-semibold text-sm sm:text-base truncate">txaranga.gauerdi@gmail.com</span>
+              </a>
+              <button type="button" data-copy="txaranga.gauerdi@gmail.com" class="copy-btn px-2.5 py-1 rounded-lg bg-skyblue text-navy text-xs font-bold hover:bg-sky-300 transition shrink-0" data-i18n="copy_btn">Kopiatu</button>
+            </div>
+          </div>
+
+          <!-- Redes sociales -->
+          <div>
+            <p class="text-xs uppercase tracking-wider text-skyblue font-bold mb-3" data-i18n="social_label">Sare sozialak</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+                <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1"/>
+                </svg>
+                <span>Instagram</span>
+              </a>
+              <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+                <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                </svg>
+                <span>TikTok</span>
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+                <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                <span>Facebook</span>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-royal rounded-xl py-2.5 px-3 text-xs font-bold transition">
+                <svg class="w-4 h-4 text-skyblue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="4"/>
+                  <polygon points="10 8.5 16 12 10 15.5 10 8.5"/>
+                </svg>
+                <span>YouTube</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario rápido -->
+        <form id="bookingForm" class="bg-white text-navy rounded-2xl p-6 sm:p-8 shadow-xl space-y-4">
+          <h3 class="text-lg font-extrabold text-navy" data-i18n="form_title">Eskatu aurrekontua edo data</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-navy/70 mb-1" data-i18n="lbl_name">Izena / Erakundea</label>
+              <input id="fName" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-navy/70 mb-1" data-i18n="lbl_date">Eguna</label>
+              <input id="fDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy/70 mb-1" data-i18n="lbl_town">Herria / Lekua</label>
+            <input id="fTown" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy/70 mb-1" data-i18n="lbl_msg">Xehetasunak</label>
+            <textarea id="fMsg" rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal"></textarea>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button type="button" id="sendWaBtn" class="flex-1 py-3 px-4 rounded-xl bg-royal hover:bg-blue-600 text-white font-extrabold text-sm transition">
+              WhatsApp
+            </button>
+            <button type="button" id="sendMailBtn" class="flex-1 py-3 px-4 rounded-xl bg-navy hover:bg-slate-800 text-white font-extrabold text-sm transition">
+              <span data-i18n="send_email">Bidali e-postaz</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="bg-navy border-t border-white/10 text-ice/80 py-8 text-center text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <p id="footerTapTrigger" class="font-bold text-white cursor-pointer select-none">
+        Gauerdi Txaranga
+      </p>
+      <p><a href="mailto:txaranga.gauerdi@gmail.com" class="text-skyblue hover:underline">txaranga.gauerdi@gmail.com</a> · <a href="tel:+34662503873" class="text-skyblue hover:underline">662 503 873</a></p>
+    </div>
+  </footer>
+
+  <!-- Visor ampliado de fotos (Lightbox) -->
+  <div id="photoLightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <button type="button" id="closeLightboxBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold">&times;</button>
+    <button type="button" id="prevPhotoBtn" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold">&lsaquo;</button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-auto max-w-full mx-auto rounded-xl object-contain shadow-2xl" />
+      <p id="lightboxCaption" class="text-white text-sm sm:text-base font-semibold mt-3"></p>
+      <p id="lightboxCounter" class="text-skyblue text-xs font-bold mt-1"></p>
+    </div>
+    <button type="button" id="nextPhotoBtn" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold">&rsaquo;</button>
+  </div>
+
+  <!-- Reproductor ampliado de vídeos -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy border border-skyblue/40 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <h3 id="videoModalTitle" class="text-white font-bold text-sm sm:text-base truncate"></h3>
+        <button type="button" id="closeVideoXBtn" class="text-white/80 hover:text-white text-2xl leading-none px-2">&times;</button>
+      </div>
+      <div id="videoPlayerContainer" class="aspect-video w-full bg-black"></div>
+      <div class="p-4 flex items-center justify-between gap-3 bg-navy">
+        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-skyblue text-navy text-xs sm:text-sm font-extrabold hover:bg-sky-300 transition">
+          YouTube / Kanpoko esteka
+        </a>
+        <button type="button" id="closeVideoBtn" class="px-4 py-2 rounded-xl bg-white/10 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition">
+          Itxi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal PIN -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-navy rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-black" data-i18n="pin_title">Sartu PIN kodea</h3>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:border-royal" />
+      <p id="pinError" class="hidden text-xs font-bold text-red-600" data-i18n="pin_error">PIN okerra</p>
+      <div class="flex gap-2">
+        <button type="button" id="cancelPinBtn" class="flex-1 py-2.5 rounded-xl bg-slate-200 font-bold text-sm" data-i18n="cancel">Utzi</button>
+        <button type="button" id="confirmPinBtn" class="flex-1 py-2.5 rounded-xl bg-royal text-white font-bold text-sm" data-i18n="confirm">Onartu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal añadir/editar media -->
+  <div id="mediaModal" class="fixed inset-0 z-50 hidden bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-navy rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 id="mediaModalTitle" class="text-lg font-black"></h3>
+      <div>
+        <label class="block text-xs font-bold uppercase text-navy/70 mb-1">URL</label>
+        <input id="mediaUrlInput" type="url" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase text-navy/70 mb-1">Izenburua / Oina (EU)</label>
+        <input id="mediaEuInput" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase text-navy/70 mb-1">Título / Pie (ES)</label>
+        <input id="mediaEsInput" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-royal" />
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button type="button" id="cancelMediaBtn" class="flex-1 py-2.5 rounded-xl bg-slate-200 font-bold text-sm" data-i18n="cancel">Utzi</button>
+        <button type="button" id="saveMediaBtn" class="flex-1 py-2.5 rounded-xl bg-royal text-white font-bold text-sm" data-i18n="save">Gorde</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const EDIT_PIN = '1994';
+      const STORAGE_KEY = 'gauerdi_txaranga_site_v3';
+
+      const IMG_FOLDER = 'img/';
+      const HERO_ROTATION_WEEKS = 2;
+      const HERO_ROTATION_PHOTOS = [
+        'img/1000054108.jpg',
+        'img/1000069624.jpg',
+        'img/1000057128.jpg',
+        'img/1000057920.jpg',
+        'img/1000079199.jpg',
+        'img/1000069645.jpg'
+      ];
+
+      function normalizeMediaPath(url) {
+        if (typeof url !== 'string') return '';
+        const clean = url.trim();
+        if (!clean) return '';
+        if (/^(https?:\/\/|data:|blob:|\/)/i.test(clean)) return clean;
+        if (clean.indexOf(IMG_FOLDER) === 0) return clean;
+        return IMG_FOLDER + clean.replace(/^\.\//, '');
+      }
+
+      function getScheduledHeroPhoto() {
+        if (!Array.isArray(HERO_ROTATION_PHOTOS) || !HERO_ROTATION_PHOTOS.length) return null;
+        const weeksInterval = Math.max(1, Number(HERO_ROTATION_WEEKS) || 1);
+        const msPerWeek = 7 * 24 * 60 * 60 * 1000;
+        const epochWeeks = Math.floor(Date.now() / msPerWeek);
+        const slotIndex = Math.floor(epochWeeks / weeksInterval) % HERO_ROTATION_PHOTOS.length;
+        return normalizeMediaPath(HERO_ROTATION_PHOTOS[slotIndex]);
+      }
+
+      const DEFAULT_STATE = {
+        lang: 'eu',
+        heroPhoto: 'img/1000054108.jpg',
+        history: {
+          eu: 'Gauerdi Txaranga 1994. urtean sortu zen Donostialdean, musika eta kaleko jai giroa maite zuten lagun talde baten eskutik. Gaur egun, Errenteria, Irun, Donostia, Hernani eta inguruko herrietako musikariek osatzen dugu taldea, betiko ilusio eta indar berberarekin.\n\nHiru hamarkada baino gehiagoko ibilbide honetan, herriko jai nagusiak, danborradak, inauteriak, bazkari herrikoiak eta kalejirak girotu ditugu Euskal Herri osoan zehar. Gure errepertorioak betiko euskal doinuak eta gaur egungo erritmo dantzagarrienak uztartzen ditu.',
+          es: 'Gauerdi Txaranga nació en el año 1994 en Donostialdea de la mano de un grupo de amigos amantes de la música y el ambiente festivo callejero. Hoy en día formamos la banda músicos de Errenteria, Irún, Donostia, Hernani y alrededores con la misma ilusión y fuerza de siempre.\n\nDurante estas más de tres décadas de trayectoria hemos llevado la fiesta a fiestas patronales, tamborradas, carnavales, comidas populares y kalejiras por toda Euskal Herria. Nuestro repertorio combina los clásicos vascos con los ritmos más bailables del momento.'
+        },
+        photos: [
+          {
+            url: 'img/1000069624.jpg',
+            eu: 'Kalejiran giro betean',
+            es: 'Ambiente festivo en pasacalles'
+          },
+          {
+            url: 'img/1000057128.jpg',
+            eu: 'Jai giroa kalean',
+            es: 'Ambiente de fiesta en la calle'
+          },
+          {
+            url: 'img/1000054108.jpg',
+            eu: 'Gaueko kalejira',
+            es: 'Pasacalles nocturno'
+          },
+          {
+            url: 'img/1000057920.jpg',
+            eu: 'Plazako emanaldia',
+            es: 'Actuación en la plaza'
+          },
+          {
+            url: 'img/1000079199.jpg',
+            eu: 'Erraldoiekin batera',
+            es: 'Junto a los gigantes'
+          },
+          {
+            url: 'img/1000069645.jpg',
+            eu: 'Talde argazkia',
+            es: 'Foto de grupo'
+          }
+        ],
+        videos: [
+          {
+            url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+            eu: 'Zuzeneko emanaldia',
+            es: 'Directo en fiestas'
+          }
+        ]
+      };
+
+      const I18N = {
+        eu: {
+          nav_history: 'Historia',
+          nav_gallery: 'Galeria',
+          nav_videos: 'Bideoak',
+          nav_booking: 'Kontratazioa',
+          edit_btn: 'Editatu',
+          editor_active: 'Edizio modua aktibatuta',
+          edit_hero_photo: 'Goiburuko argazkia',
+          add_photo: '+ Argazkia',
+          add_video: '+ Bideoa',
+          lock_edit: 'Blokeatu',
+          cta_book: 'Kontratatu',
+          cta_gallery: 'Ikusi galeria',
+          history_title: 'Historia',
+          edit_text: 'Testua editatu',
+          gallery_title: 'Galeria',
+          videos_title: 'Bideoak',
+          booking_title: 'Kontratazioa',
+          direct_contact: 'Zuzeneko kontaktua eta sareak',
+          copy_btn: 'Kopiatu',
+          copied_btn: 'Kopiatuta',
+          social_label: 'Sare sozialak',
+          form_title: 'Eskatu aurrekontua edo data',
+          lbl_name: 'Izena / Erakundea',
+          lbl_date: 'Eguna',
+          lbl_town: 'Herria / Lekua',
+          lbl_msg: 'Xehetasunak',
+          send_email: 'Bidali e-postaz',
+          pin_title: 'Sartu PIN kodea',
+          pin_error: 'PIN okerra',
+          cancel: 'Utzi',
+          confirm: 'Onartu',
+          save: 'Gorde'
+        },
+        es: {
+          nav_history: 'Historia',
+          nav_gallery: 'Galería',
+          nav_videos: 'Vídeos',
+          nav_booking: 'Contratación',
+          edit_btn: 'Editar',
+          editor_active: 'Modo edición activado',
+          edit_hero_photo: 'Foto de cabecera',
+          add_photo: '+ Foto',
+          add_video: '+ Vídeo',
+          lock_edit: 'Bloquear',
+          cta_book: 'Contratar',
+          cta_gallery: 'Ver galería',
+          history_title: 'Historia',
+          edit_text: 'Editar texto',
+          gallery_title: 'Galería',
+          videos_title: 'Vídeos',
+          booking_title: 'Contratación',
+          direct_contact: 'Contacto directo y redes',
+          copy_btn: 'Copiar',
+          copied_btn: 'Copiado',
+          social_label: 'Redes sociales',
+          form_title: 'Solicita presupuesto o fecha',
+          lbl_name: 'Nombre / Organización',
+          lbl_date: 'Fecha',
+          lbl_town: 'Localidad / Lugar',
+          lbl_msg: 'Detalles',
+          send_email: 'Enviar por correo',
+          pin_title: 'Introduce el PIN',
+          pin_error: 'PIN incorrecto',
+          cancel: 'Cancelar',
+          confirm: 'Aceptar',
+          save: 'Guardar'
+        }
+      };
+
+      function cloneDefault() {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function loadState() {
+        try {
+          const base = cloneDefault();
+          const scheduledHero = getScheduledHeroPhoto();
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return Object.assign({}, base, { heroPhoto: scheduledHero || base.heroPhoto });
+          }
+          const parsed = JSON.parse(raw);
+          const savedPhotos = Array.isArray(parsed.photos) ? parsed.photos : [];
+          const mergedPhotos = savedPhotos.length ? savedPhotos.map(function (p) {
+            return Object.assign({}, p, { url: normalizeMediaPath(p && p.url) });
+          }) : base.photos.slice();
+          base.photos.forEach(function (defItem) {
+            const exists = mergedPhotos.some(function (p) { return p && p.url === defItem.url; });
+            if (!exists) mergedPhotos.unshift(defItem);
+          });
+          return {
+            lang: parsed.lang === 'es' ? 'es' : 'eu',
+            heroPhoto: scheduledHero || (typeof parsed.heroPhoto === 'string' && parsed.heroPhoto.trim() ? parsed.heroPhoto.trim() : base.heroPhoto),
+            history: {
+              eu: parsed.history && typeof parsed.history.eu === 'string' ? parsed.history.eu : base.history.eu,
+              es: parsed.history && typeof parsed.history.es === 'string' ? parsed.history.es : base.history.es
+            },
+            photos: mergedPhotos,
+            videos: Array.isArray(parsed.videos) && parsed.videos.length ? parsed.videos : base.videos
+          };
+        } catch (e) {
+          return cloneDefault();
+        }
+      }
+
+      let state = loadState();
+      let editUnlocked = false;
+      let footerTaps = 0;
+      let footerTapTimer = null;
+      let currentPhotoIdx = 0;
+      let mediaModalMode = 'photo';
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function setLanguage(nextLang) {
+        state.lang = nextLang === 'es' ? 'es' : 'eu';
+        saveState();
+        applyLanguage();
+      }
+
+      function applyLanguage() {
+        const t = I18N[state.lang] || I18N.eu;
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (t[key]) el.textContent = t[key];
+        });
+        document.getElementById('langToggle').textContent = state.lang === 'eu' ? 'EU | [ES]' : '[EU] | ES';
+        document.getElementById('historyBody').textContent = state.history[state.lang] || state.history.eu;
+        document.getElementById('heroBannerImg').src = getScheduledHeroPhoto() || state.heroPhoto;
+        renderGallery();
+        renderVideos();
+      }
+
+      function revealEditButton() {
+        document.getElementById('editToggleBtn').classList.remove('hidden');
+      }
+
+      function handleFooterTap() {
+        footerTaps += 1;
+        clearTimeout(footerTapTimer);
+        footerTapTimer = setTimeout(function () { footerTaps = 0; }, 1800);
+        if (footerTaps >= 5) {
+          footerTaps = 0;
+          revealEditButton();
+          openPinOrEdit();
+        }
+      }
+
+      function openPinOrEdit() {
+        if (editUnlocked) {
+          setEditMode(false);
+          return;
+        }
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinError').classList.add('hidden');
+        document.getElementById('pinModal').classList.remove('hidden');
+        document.getElementById('pinInput').focus();
+      }
+
+      function closePinModal() {
+        document.getElementById('pinModal').classList.add('hidden');
+      }
+
+      function verifyPin() {
+        const val = document.getElementById('pinInput').value.trim();
+        if (val === EDIT_PIN) {
+          closePinModal();
+          setEditMode(true);
+        } else {
+          document.getElementById('pinError').classList.remove('hidden');
+        }
+      }
+
+      function setEditMode(active) {
+        editUnlocked = active;
+        document.getElementById('editorToolbar').classList.toggle('hidden', !active);
+        document.querySelectorAll('[data-edit-only]').forEach(function (el) {
+          el.classList.toggle('hidden', !active);
+        });
+        renderGallery();
+        renderVideos();
+      }
+
+      function editHistory() {
+        if (!editUnlocked) return;
+        const current = state.history[state.lang] || '';
+        const updated = prompt(state.lang === 'eu' ? 'Editatu historia:' : 'Editar historia:', current);
+        if (updated !== null) {
+          state.history[state.lang] = updated.trim();
+          saveState();
+          applyLanguage();
+        }
+      }
+
+      function openMediaModal(mode) {
+        if (!editUnlocked) return;
+        mediaModalMode = mode;
+        const isEu = state.lang === 'eu';
+        if (mode === 'hero') {
+          document.getElementById('mediaModalTitle').textContent = isEu ? 'Goiburuko argazkia' : 'Foto de cabecera';
+          document.getElementById('mediaUrlInput').value = state.heroPhoto;
+        } else if (mode === 'photo') {
+          document.getElementById('mediaModalTitle').textContent = isEu ? 'Argazkia gehitu' : 'Añadir foto';
+          document.getElementById('mediaUrlInput').value = '';
+        } else {
+          document.getElementById('mediaModalTitle').textContent = isEu ? 'Bideoa gehitu' : 'Añadir vídeo';
+          document.getElementById('mediaUrlInput').value = '';
+        }
+        document.getElementById('mediaEuInput').value = '';
+        document.getElementById('mediaEsInput').value = '';
+        document.getElementById('mediaModal').classList.remove('hidden');
+      }
+
+      function closeMediaModal() {
+        document.getElementById('mediaModal').classList.add('hidden');
+      }
+
+      function saveMediaModal() {
+        const url = document.getElementById('mediaUrlInput').value.trim();
+        const eu = document.getElementById('mediaEuInput').value.trim();
+        const es = document.getElementById('mediaEsInput').value.trim();
+        if (!url) return;
+
+        const normalizedUrl = normalizeMediaPath(url);
+        if (mediaModalMode === 'hero') {
+          state.heroPhoto = normalizedUrl;
+          if (HERO_ROTATION_PHOTOS.indexOf(normalizedUrl) === -1) {
+            HERO_ROTATION_PHOTOS.unshift(normalizedUrl);
+          }
+          document.getElementById('heroBannerImg').src = normalizedUrl;
+        } else if (mediaModalMode === 'photo') {
+          state.photos.push({ url: normalizedUrl, eu: eu || es || 'Gauerdi Txaranga', es: es || eu || 'Gauerdi Txaranga' });
+        } else if (mediaModalMode === 'video') {
+          state.videos.push({ url: url, eu: eu || es || 'Bideoa', es: es || eu || 'Vídeo' });
+        }
+
+        saveState();
+        closeMediaModal();
+        renderGallery();
+        renderVideos();
+      }
+
+      function renderGallery() {
+        const grid = document.getElementById('galleryGrid');
+        grid.innerHTML = '';
+        state.photos.forEach(function (item, idx) {
+          const caption = item[state.lang] || item.eu || item.es || '';
+          const card = document.createElement('div');
+          card.className = 'group relative bg-white rounded-2xl overflow-hidden shadow-sm border border-skyblue/30';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'block w-full text-left';
+          btn.addEventListener('click', function () { openPhotoLightbox(idx); });
+          const photoSrc = normalizeMediaPath(item.url);
+          btn.innerHTML = '<img src="' + photoSrc + '" alt="' + caption + '" class="w-full h-56 object-cover object-top group-hover:scale-105 transition duration-300" />' +
+            '<div class="p-3.5 text-sm font-bold text-navy">' + caption + '</div>';
+          card.appendChild(btn);
+
+          if (editUnlocked) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold shadow';
+            delBtn.innerHTML = '&times;';
+            delBtn.addEventListener('click', function () {
+              state.photos.splice(idx, 1);
+              saveState();
+              renderGallery();
+            });
+            card.appendChild(delBtn);
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      function openPhotoLightbox(idx) {
+        currentPhotoIdx = idx;
+        updateLightbox();
+        document.getElementById('photoLightbox').classList.remove('hidden');
+      }
+
+      function closePhotoLightbox() {
+        document.getElementById('photoLightbox').classList.add('hidden');
+      }
+
+      function updateLightbox() {
+        const item = state.photos[currentPhotoIdx];
+        if (!item) return;
+        document.getElementById('lightboxImg').src = normalizeMediaPath(item.url);
+        document.getElementById('lightboxCaption').textContent = item[state.lang] || item.eu || item.es || '';
+        document.getElementById('lightboxCounter').textContent = (currentPhotoIdx + 1) + ' / ' + state.photos.length;
+      }
+
+      function prevPhoto() {
+        currentPhotoIdx = (currentPhotoIdx - 1 + state.photos.length) % state.photos.length;
+        updateLightbox();
+      }
+
+      function nextPhoto() {
+        currentPhotoIdx = (currentPhotoIdx + 1) % state.photos.length;
+        updateLightbox();
+      }
+
+      function extractYouTubeId(url) {
+        try {
+          const u = new URL(url);
+          if (u.hostname.indexOf('youtu.be') !== -1) return u.pathname.replace('/', '');
+          if (u.hostname.indexOf('youtube.com') !== -1) {
+            if (u.searchParams.get('v')) return u.searchParams.get('v');
+            const parts = u.pathname.split('/');
+            const idx = parts.findIndex(function (p) { return p === 'embed' || p === 'shorts'; });
+            if (idx !== -1 && parts[idx + 1]) return parts[idx + 1];
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function renderVideos() {
+        const grid = document.getElementById('videosGrid');
+        grid.innerHTML = '';
+        state.videos.forEach(function (vid, idx) {
+          const title = vid[state.lang] || vid.eu || vid.es || 'Vídeo';
+          const ytId = extractYouTubeId(vid.url);
+          const thumb = ytId ? 'https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg' : state.heroPhoto;
+          const card = document.createElement('div');
+          card.className = 'relative bg-ice border border-skyblue/40 rounded-2xl overflow-hidden shadow-sm';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'block w-full text-left group';
+          btn.addEventListener('click', function () { openVideoPlayer(idx); });
+          btn.innerHTML = '<div class="relative h-52 bg-navy overflow-hidden">' +
+            '<img src="' + thumb + '" alt="' + title + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />' +
+            '<div class="absolute inset-0 bg-navy/35 flex items-center justify-center">' +
+            '<span class="w-14 h-14 rounded-full bg-skyblue text-navy flex items-center justify-center shadow-lg text-xl font-black">&#9658;</span>' +
+            '</div></div><div class="p-4 font-extrabold text-navy text-base">' + title + '</div>';
+          card.appendChild(btn);
+
+          if (editUnlocked) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold shadow';
+            delBtn.innerHTML = '&times;';
+            delBtn.addEventListener('click', function () {
+              state.videos.splice(idx, 1);
+              saveState();
+              renderVideos();
+            });
+            card.appendChild(delBtn);
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      function openVideoPlayer(idx) {
+        const vid = state.videos[idx];
+        if (!vid) return;
+        const title = vid[state.lang] || vid.eu || vid.es || 'Vídeo';
+        const ytId = extractYouTubeId(vid.url);
+        const container = document.getElementById('videoPlayerContainer');
+        document.getElementById('videoModalTitle').textContent = title;
+        document.getElementById('videoExternalLink').href = vid.url;
+
+        if (ytId) {
+          container.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + ytId + '?autoplay=1" title="' + title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        } else if (vid.url.toLowerCase().endsWith('.mp4')) {
+          container.innerHTML = '<video class="w-full h-full" src="' + vid.url + '" controls autoplay></video>';
+        } else {
+          container.innerHTML = '<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white gap-4">' +
+            '<p class="text-sm text-ice/80">' + title + '</p>' +
+            '<a href="' + vid.url + '" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-skyblue text-navy font-extrabold text-sm">' +
+            (state.lang === 'eu' ? 'Ireki bideoa' : 'Abrir vídeo') + '</a></div>';
+        }
+        document.getElementById('videoModal').classList.remove('hidden');
+      }
+
+      function closeVideoModal() {
+        document.getElementById('videoPlayerContainer').innerHTML = '';
+        document.getElementById('videoModal').classList.add('hidden');
+      }
+
+      function buildBookingMessage() {
+        const name = document.getElementById('fName').value.trim();
+        const date = document.getElementById('fDate').value.trim();
+        const town = document.getElementById('fTown').value.trim();
+        const msg = document.getElementById('fMsg').value.trim();
+        if (state.lang === 'eu') {
+          return 'Kaixo Gauerdi Txaranga! Kontratazio kontsulta:\n- Izena/Erakundea: ' + (name || '-') +
+            '\n- Eguna: ' + (date || '-') + '\n- Herria/Lekua: ' + (town || '-') + '\n- Xehetasunak: ' + (msg || '-');
+        }
+        return '¡Hola Gauerdi Txaranga! Consulta de contratación:\n- Nombre/Organización: ' + (name || '-') +
+          '\n- Fecha: ' + (date || '-') + '\n- Localidad/Lugar: ' + (town || '-') + '\n- Detalles: ' + (msg || '-');
+      }
+
+      // Eventos
+      document.getElementById('langToggle').addEventListener('click', function (e) {
+        e.preventDefault();
+        setLanguage(state.lang === 'eu' ? 'es' : 'eu');
+      });
+
+      document.getElementById('editToggleBtn').addEventListener('click', openPinOrEdit);
+      document.getElementById('footerTapTrigger').addEventListener('click', handleFooterTap);
+      document.getElementById('heroPhotoBtn').addEventListener('click', function () { openMediaModal('hero'); });
+      document.getElementById('addPhotoBtn').addEventListener('click', function () { openMediaModal('photo'); });
+      document.getElementById('sectionAddPhotoBtn').addEventListener('click', function () { openMediaModal('photo'); });
+      document.getElementById('addVideoBtn').addEventListener('click', function () { openMediaModal('video'); });
+      document.getElementById('sectionAddVideoBtn').addEventListener('click', function () { openMediaModal('video'); });
+      document.getElementById('editHistoryBtn').addEventListener('click', editHistory);
+      document.getElementById('lockEditBtn').addEventListener('click', function () { setEditMode(false); });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'gauerdi-txaranga-datos.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('cancelPinBtn').addEventListener('click', closePinModal);
+      document.getElementById('confirmPinBtn').addEventListener('click', verifyPin);
+      document.getElementById('pinInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          verifyPin();
+        }
+      });
+
+      document.getElementById('cancelMediaBtn').addEventListener('click', closeMediaModal);
+      document.getElementById('saveMediaBtn').addEventListener('click', saveMediaModal);
+
+      document.getElementById('closeLightboxBtn').addEventListener('click', closePhotoLightbox);
+      document.getElementById('prevPhotoBtn').addEventListener('click', prevPhoto);
+      document.getElementById('nextPhotoBtn').addEventListener('click', nextPhoto);
+
+      document.getElementById('closeVideoXBtn').addEventListener('click', closeVideoModal);
+      document.getElementById('closeVideoBtn').addEventListener('click', closeVideoModal);
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const text = btn.getAttribute('data-copy') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          const t = I18N[state.lang] || I18N.eu;
+          const orig = btn.textContent;
+          btn.textContent = t.copied_btn;
+          setTimeout(function () { btn.textContent = orig || t.copy_btn; }, 1500);
+        });
+      });
+
+      document.getElementById('sendWaBtn').addEventListener('click', function () {
+        const text = encodeURIComponent(buildBookingMessage());
+        window.open('https://wa.me/34662503873?text=' + text, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('sendMailBtn').addEventListener('click', function () {
+        const subject = encodeURIComponent(state.lang === 'eu' ? 'Kontratazio eskaera - Gauerdi Txaranga' : 'Solicitud de contratación - Gauerdi Txaranga');
+        const body = encodeURIComponent(buildBookingMessage());
+        window.location.href = 'mailto:txaranga.gauerdi@gmail.com?subject=' + subject + '&body=' + body;
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closePhotoLightbox();
+          closeVideoModal();
+          closePinModal();
+          closeMediaModal();
+        } else if (!document.getElementById('photoLightbox').classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') prevPhoto();
+          if (e.key === 'ArrowRight') nextPhoto();
+        }
+      });
+
+
+
+      // Inicialización
+      applyLanguage();
+
+    })();
+  </script>
+</body>
+</html>
