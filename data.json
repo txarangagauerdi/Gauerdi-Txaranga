@@ -1,5 +1,5 @@
 {
-  "lang": "es",
+  "lang": "eu",
   "heroPhoto": "img/1000079199.jpg",
   "history": {
     "eu": "Gauerdi Txaranga 1994. urtean sortu zen Donostialdean, musika eta kaleko jai giroa maite zuten lagun talde baten eskutik. Gaur egun, Errenteria, Irun, Donostia, Hernani eta inguruko herrietako musikariek osatzen dugu taldea, betiko ilusio eta indar berberarekin.\n\nHiru hamarkada baino gehiagoko ibilbide honetan, herriko jai nagusiak, danborradak, inauteriak, bazkari herrikoiak eta kalejirak girotu ditugu Euskal Herri osoan zehar. Gure errepertorioak betiko euskal doinuak eta gaur egungo erritmo dantzagarrienak uztartzen ditu.",
@@ -50,6 +50,11 @@
       "url": "https://github.com/txarangagauerdi/Gauerdi-Txaranga/blob/main/1000057920.jpg?raw=true",
       "eu": "Villabona",
       "es": "Villabona"
+    },
+    {
+      "url": "img/IMG-20260726-WA0069.jpg",
+      "eu": "Gauerdi Txaranga",
+      "es": "Gauerdi Txaranga"
     }
   ],
   "videos": [
